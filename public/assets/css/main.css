@@ -1,7 +1,7 @@
 /*
   Personal one-pager
   Minimal design, light/dark mode support.
-  Signal-teal accent + monospace accents as a quiet nod to mobile engineering.
+  Randomised accent (see html[data-accent]) + monospace accents as a quiet nod to mobile engineering.
 */
 
 /* Reset */
@@ -41,6 +41,40 @@ html {
     --border: #262a31;
     --link-pill-hover: rgba(45, 212, 191, 0.1);
     --footer-opacity: 0.4;
+  }
+}
+
+/* Accent palettes, one picked at random per load by the script in
+   layouts/default.html (sets html[data-accent]). Teal is the :root default
+   above. Keep names/values in sync with that script. */
+html[data-accent="badge"] {
+  --accent: #3c7d5a;
+  --link-pill-hover: rgba(60, 125, 90, 0.08);
+}
+html[data-accent="signature-blue"] {
+  --accent: #0066cc;
+  --link-pill-hover: rgba(0, 102, 204, 0.08);
+}
+html[data-accent="navy"] {
+  --accent: #073042;
+  --link-pill-hover: rgba(7, 48, 66, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  html[data-accent="badge"] {
+    --accent: #51a979;
+    --accent-contrast: #04140b;
+    --link-pill-hover: rgba(81, 169, 121, 0.1);
+  }
+  html[data-accent="signature-blue"] {
+    --accent: #2a8cff;
+    --accent-contrast: #ffffff;
+    --link-pill-hover: rgba(42, 140, 255, 0.1);
+  }
+  html[data-accent="navy"] {
+    --accent: #4a9ab8;
+    --accent-contrast: #04141b;
+    --link-pill-hover: rgba(74, 154, 184, 0.1);
   }
 }
 

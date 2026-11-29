@@ -10,6 +10,30 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   {{ head }}
+  <script>
+    /* Random accent on each load (palettes live in main.css under html[data-accent]).
+       Avoids repeating the previous load's pick so the change is noticeable.
+       Without JS the default teal from :root applies. */
+    (function () {
+      var accents = {
+        teal:             { light: '#0d9488', dark: '#2dd4bf' },
+        badge:            { light: '#3c7d5a', dark: '#51a979' },
+        'signature-blue': { light: '#0066cc', dark: '#2a8cff' },
+        navy:             { light: '#073042', dark: '#4a9ab8' }
+      };
+      var names = Object.keys(accents);
+      var last = null;
+      try { last = localStorage.getItem('accent'); } catch (e) {}
+      var pool = names.filter(function (n) { return n !== last; });
+      var pick = pool[Math.floor(Math.random() * pool.length)];
+      try { localStorage.setItem('accent', pick); } catch (e) {}
+      document.documentElement.setAttribute('data-accent', pick);
+
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', accents[pick][dark ? 'dark' : 'light']);
+    })();
+  </script>
 </head>
 <body>
   <div id="bg"></div>
