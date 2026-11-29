@@ -186,6 +186,10 @@ body {
   color: var(--text);
 }
 
+#about p + p {
+  margin-top: 0.75rem;
+}
+
 /* Section labels */
 .section-label {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
